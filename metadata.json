@@ -1,0 +1,5 @@
+{
+  "name": "Cinematic 3D Video Framework",
+  "description": "A framework for creating cinematic 3D videos with React Three Fiber, featuring advanced camera controls, lighting presets, and post-processing effects.",
+  "requestFramePermissions": []
+}
