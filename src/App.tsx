@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { CinematicScene } from './components/CinematicFramework';
 import { DemoScene } from './components/DemoScene';
-import { Settings, Camera, Sun, Wand2 } from 'lucide-react';
+import { Settings, Camera, Sun, Wand2, Map as MapIcon } from 'lucide-react';
+import { MapsAgent } from './components/MapsAgent';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'camera' | 'lighting' | 'post'>('camera');
+  const [activeTab, setActiveTab] = useState<'camera' | 'lighting' | 'post' | 'agent'>('agent');
 
   // Camera State
   const [cameraConfig, setCameraConfig] = useState({
@@ -46,8 +47,8 @@ export default function App() {
       </div>
 
       {/* UI Overlay */}
-      <div className="absolute top-0 right-0 bottom-0 w-80 bg-black/40 backdrop-blur-xl border-l border-white/10 p-6 flex flex-col z-10 overflow-y-auto">
-        <div className="flex items-center gap-3 mb-8">
+      <div className="absolute top-0 right-0 bottom-0 w-96 bg-black/40 backdrop-blur-xl border-l border-white/10 p-6 flex flex-col z-10 overflow-y-auto">
+        <div className="flex items-center gap-3 mb-8 flex-shrink-0">
           <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center border border-white/20">
             <Settings className="w-5 h-5 text-white" />
           </div>
@@ -58,7 +59,7 @@ export default function App() {
         </div>
 
         {/* Tabs */}
-        <div className="flex bg-white/5 rounded-lg p-1 mb-6 border border-white/10">
+        <div className="flex bg-white/5 rounded-lg p-1 mb-6 border border-white/10 flex-shrink-0">
           <button
             onClick={() => setActiveTab('camera')}
             className={`flex-1 py-2 text-xs font-medium rounded-md flex items-center justify-center gap-2 transition-colors ${
@@ -66,7 +67,7 @@ export default function App() {
             }`}
           >
             <Camera className="w-3.5 h-3.5" />
-            Camera
+            Cam
           </button>
           <button
             onClick={() => setActiveTab('lighting')}
@@ -86,10 +87,19 @@ export default function App() {
             <Wand2 className="w-3.5 h-3.5" />
             Post
           </button>
+          <button
+            onClick={() => setActiveTab('agent')}
+            className={`flex-1 py-2 text-xs font-medium rounded-md flex items-center justify-center gap-2 transition-colors ${
+              activeTab === 'agent' ? 'bg-emerald-500/20 text-emerald-400 shadow-sm border border-emerald-500/30' : 'text-white/50 hover:text-white/80'
+            }`}
+          >
+            <MapIcon className="w-3.5 h-3.5" />
+            Agent
+          </button>
         </div>
 
         {/* Controls */}
-        <div className="flex-1 flex flex-col gap-6">
+        <div className="flex-1 flex flex-col gap-6 min-h-0">
           {activeTab === 'camera' && (
             <div className="space-y-5 animate-in fade-in slide-in-from-right-4 duration-300">
               <div className="space-y-2">
@@ -284,16 +294,21 @@ export default function App() {
               </div>
             </div>
           )}
+
+          {activeTab === 'agent' && (
+            <MapsAgent />
+          )}
         </div>
       </div>
 
       {/* Bottom overlay for cinematic feel */}
-      <div className="absolute bottom-0 left-0 right-80 h-32 bg-gradient-to-t from-black/80 to-transparent pointer-events-none z-10" />
-      <div className="absolute top-0 left-0 right-80 h-32 bg-gradient-to-b from-black/80 to-transparent pointer-events-none z-10" />
+      <div className="absolute bottom-0 left-0 right-96 h-32 bg-gradient-to-t from-black/80 to-transparent pointer-events-none z-10" />
+      <div className="absolute top-0 left-0 right-96 h-32 bg-gradient-to-b from-black/80 to-transparent pointer-events-none z-10" />
       
       {/* Letterbox borders */}
-      <div className="absolute top-0 left-0 right-80 h-12 bg-black z-20" />
-      <div className="absolute bottom-0 left-0 right-80 h-12 bg-black z-20" />
+      <div className="absolute top-0 left-0 right-96 h-12 bg-black z-20" />
+      <div className="absolute bottom-0 left-0 right-96 h-12 bg-black z-20" />
     </div>
   );
 }
+
